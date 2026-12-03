@@ -215,7 +215,7 @@ footer img{width:60px}
   <div id="imp">
     <div class="grid" id="cads" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))"></div>
     <div class="note" style="margin-top:20px"><b>Como imprimir o caderno (livrete A5)</b>
-      <ol><li>Abre o PDF «Livrete» e escolhe imprimir em <b>A4, frente e verso</b>, virando pela <b>margem curta</b>.</li>
+      <ol><li>Descarrega e abre o PDF «Livrete» e escolhe imprimir em <b>A4, frente e verso</b>, virando pela <b>margem curta</b>.</li>
       <li>Usa «Tamanho real» ou «100 %» (sem ajustar à página).</li>
       <li>Dobra a folha ao meio pela marca tracejada: fica um caderno com capa e 4 páginas, pela ordem certa.</li></ol>
       <p style="margin:.6em 0 0">Preferes folhas soltas? Usa o PDF «A4», uma atividade por folha.</p></div>
@@ -312,7 +312,7 @@ const CADS=[
  ['c34','caderno-3-4-anos','Caderno de Atividades – 3.º e 4.º anos','Decifra o código das bandeiras, encontra as 5 diferenças, completa a simetria e as palavras cruzadas.'],
  ['ciclo2','caderno-5-6-anos','Caderno de Atividades – 5.º e 6.º anos (2.º ciclo)','Códigos, bandeiras de países, simetria, cálculo com dados históricos, provérbio escondido e pensamento lógico.']
 ];
-$('#cads').innerHTML=CADS.map(c=>`<article class="card"><h3>${c[2]}</h3><p style="color:var(--soft)">${c[3]}</p><div class="pages">${[1,2,3,4].map(i=>`<img src="img/${c[0]}-${i}.jpg" alt="Página ${i}" loading="lazy">`).join('')}</div><div class="row"><a class="btn green" href="pdf/${c[1]}-livrete.pdf" target="_blank" rel="noopener">PDF Livrete A5 (caderno)</a><a class="btn ghost" href="pdf/${c[1]}-A4.pdf" target="_blank" rel="noopener">PDF A4 (folhas soltas)</a></div></article>`).join('');
+$('#cads').innerHTML=CADS.map(c=>`<article class="card"><h3>${c[2]}</h3><p style="color:var(--soft)">${c[3]}</p><div class="pages">${[1,2,3,4].map(i=>`<img src="img/${c[0]}-${i}.jpg" alt="Página ${i}" loading="lazy">`).join('')}</div><div class="row"><a class="btn green" href="pdf/${c[1]}-livrete.pdf" download="${c[1]}-livrete.pdf">Descarregar livrete A5 (caderno)</a><a class="btn ghost" href="pdf/${c[1]}-A4.pdf" download="${c[1]}-A4.pdf">Descarregar A4 (folhas soltas)</a></div><p style="margin:10px 0 0;font-size:14px;color:var(--soft)">Ou abrir no browser: <a href="pdf/${c[1]}-livrete.pdf">livrete</a> · <a href="pdf/${c[1]}-A4.pdf">A4</a></p></article>`).join('');
 
 document.querySelectorAll('.sub button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.sub button').forEach(x=>x.setAttribute('aria-selected',x===b));
