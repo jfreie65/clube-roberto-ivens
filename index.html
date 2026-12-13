@@ -36,7 +36,7 @@ nav{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
 nav a{flex:none;color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;padding:10px 9px;border-radius:999px;min-height:44px;display:flex;align-items:center}
 nav a:hover{background:rgba(255,255,255,.12)}nav a[aria-current=page]{background:var(--y);color:#13294b}
 a:focus-visible,button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
-@media(max-width:1120px){.top{flex-wrap:wrap}nav{margin:0 -12px;padding:0 8px 4px;width:calc(100% + 24px)}.brand b{font-size:19px}}
+@media(max-width:1400px){.top{flex-wrap:wrap}nav{margin:0 -12px;padding:0 8px 4px;width:calc(100% + 24px)}.brand b{font-size:19px}}
 section[data-view]{display:none}section[data-view].on{display:block;animation:in .35s ease}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){section[data-view].on{animation:none}}
@@ -118,6 +118,7 @@ footer{background:var(--g);color:#dfeadf;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
 footer img{width:60px}
 .ivens{width:min(240px,60%);display:block;margin:0 auto}
+@media(max-width:600px){article.card[style*="130px"]{grid-template-columns:1fr!important}article.card[style*="130px"]>img{display:none}a.natal{grid-template-columns:70px minmax(0,1fr)!important}a.natal img{width:70px!important}}
 </style>
 </head>
 <body>
@@ -128,7 +129,7 @@ footer img{width:60px}
       <a href="#inicio">Início</a>
       <a href="#objetivos">Objetivos do Clube</a>
       <a href="#vida">Vida de Roberto Ivens</a>
-      <a href="#roberto-ivens">Roberto Ivens</a>
+      <a href="#concurso">Concurso Roberto Ivens e a Cidade</a>
       <a href="#recursos">Recursos educativos</a>
       <a href="#contacto">Contacto</a>
     </nav>
@@ -197,10 +198,10 @@ footer img{width:60px}
   </div>
 </div></div></section>
 
-<!-- ROBERTO IVENS (vídeos) -->
-<section data-view="roberto-ivens"><div class="band"><div class="wrap">
-  <h1>Roberto Ivens</h1>
-  <p class="lead">Três olhares sobre Roberto Ivens em vídeo.</p>
+<!-- CONCURSO ROBERTO IVENS E A CIDADE (vídeos) -->
+<section data-view="concurso"><div class="band"><div class="wrap">
+  <h1>Concurso Roberto Ivens e a Cidade</h1>
+  <p class="lead">Os vídeos da Miriam, da Leonor e do Alexandre sobre Roberto Ivens.</p>
   <div class="grid" id="vids" style="margin-top:22px"></div>
 </div></div></section>
 
@@ -213,6 +214,12 @@ footer img{width:60px}
     <button role="tab" aria-selected="false" data-sub="dig">Materiais digitais</button>
   </div>
   <div id="imp">
+    <article class="card" style="border:3px solid var(--y);margin-bottom:18px;display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:18px;align-items:center">
+      <div><span style="font-weight:800;color:#b8322a">Novo · Natal</span><h3 style="margin-top:.2em">Caderno de Natal – Um Natal com Roberto Ivens (1.º ciclo)</h3>
+      <p style="color:var(--soft)">16 páginas: a história da Matilde e do Natal de 1884 de Roberto Ivens, 12 atividades de todas as áreas, diploma e soluções.</p>
+      <div class="row"><a class="btn green" href="natal/caderno-natal-livrete.pdf" download="caderno-natal-roberto-ivens-livrete.pdf">Descarregar livrete A5 (caderno)</a><a class="btn ghost" href="natal/caderno-natal.pdf" download="caderno-natal-roberto-ivens-A4.pdf">Descarregar A4 (folhas soltas)</a></div>
+      <p style="margin:10px 0 0;font-size:14px;color:var(--soft)">Também há uma <a href="natal/">versão digital</a> para fazer no computador.</p></div>
+      <img src="natal/img/ivens-cartoon.png" alt="" style="width:130px"></article>
     <div class="grid" id="cads" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))"></div>
     <div class="note" style="margin-top:20px"><b>Como imprimir o caderno (livrete A5)</b>
       <ol><li>Descarrega e abre o PDF «Livrete» e escolhe imprimir em <b>A4, frente e verso</b>, virando pela <b>margem curta</b>.</li>
@@ -221,6 +228,11 @@ footer img{width:60px}
       <p style="margin:.6em 0 0">Preferes folhas soltas? Usa o PDF «A4», uma atividade por folha.</p></div>
   </div>
   <div id="dig" hidden>
+    <a class="card go natal" href="natal/" style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;align-items:center;margin-bottom:30px;border:3px solid var(--y)">
+      <img src="natal/img/ivens-cartoon.png" alt="" style="width:110px">
+      <div><span style="font-weight:800;color:#b8322a">Novo · Natal</span><h2 style="margin:.1em 0 .25em">Caderno de Natal digital: Um Natal com Roberto Ivens</h2>
+      <p style="margin:0;color:var(--soft)">Uma história sobre as memórias que se criam em família e 12 atividades para fazer no computador: Português, Matemática, Estudo do Meio, Inglês, Educação Artística, Educação Física e Cidadania.</p>
+      <span class="btn green" style="margin-top:12px">Abrir o caderno de Natal</span></div></a>
     <h2>Desafio: A Grande Expedição</h2>
     <p>Percorre a rota de Roberto Ivens, de Ponta Delgada até à contra-costa de África. Em cada etapa respondes a 3 perguntas e ganhas um instrumento de explorador. Tens 3 lanternas: cuidado para não as apagares todas!</p>
     <div class="game" id="game"></div>
@@ -289,8 +301,8 @@ $('#tl').innerHTML=TL.map(t=>`<li><div class="yr">${t[0]}</div><div class="box">
 $('#quick').innerHTML=[
  ['objetivos','lupa','Objetivos do Clube','O que queremos fazer e porquê.'],
  ['vida','livro','Vida de Roberto Ivens','Documentário e ficha do explorador.'],
- ['roberto-ivens','bussola','Roberto Ivens em vídeo','Os vídeos da Miriam, da Leonor e do Alexandre.'],
- ['recursos','mapa','Recursos educativos','Cadernos para imprimir e o desafio digital.']
+ ['concurso','bussola','Concurso Roberto Ivens e a Cidade','Os vídeos da Miriam, da Leonor e do Alexandre.'],
+ ['recursos','mapa','Recursos educativos','Cadernos para imprimir, o caderno de Natal e o desafio digital.']
 ].map(q=>`<a class="card go" href="#${q[0]}"><div class="ic">${ICON[q[1]]}</div><h3>${q[2]}</h3><p style="margin:0;color:var(--soft)">${q[3]}</p></a>`).join('');
 
 /* objetivos */
@@ -325,7 +337,7 @@ $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText('clubeivens
 /* navegação por separadores */
 const views=[...document.querySelectorAll('section[data-view]')].map(s=>s.dataset.view);
 function route(){
-  const h=location.hash.slice(1),v=views.includes(h)?h:'inicio';
+  const h=location.hash.slice(1).replace(/^roberto-ivens$/,'concurso'),v=views.includes(h)?h:'inicio';
   document.querySelectorAll('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
   document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   window.scrollTo(0,0);

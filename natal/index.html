@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Um Natal com Roberto Ivens</title>
+<link rel="icon" href="../img/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE: caloroso e brincalhão, para crianças do 1.º ciclo, sem perder a sobriedade do clube.
+   IDEA: um caderno de Natal que se folheia página a página, guiado pelo Roberto Ivens desenhado.
+   PICTURE: o cartoon do Roberto Ivens com balões de fala em cada atividade; capa com o logótipo.
+   COLOUR and TYPE: verde do clube, vermelho de Natal, dourado; papel quente. Baloo 2 + Nunito.
+   LAYOUT: barra de topo, índice lateral (ecrãs largos), página central, botões anterior/seguinte. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f1e6,#0f1813);--paper:light-dark(#fffdf8,#18231c);--ink:light-dark(#1f2a23,#eef1ea);--soft:light-dark(#5b675f,#aab5ad);
+--line:light-dark(#e6dcc8,#2c3c31);--g:#1e5631;--g2:light-dark(#2f7444,#66b57f);--r:light-dark(#b8322a,#e0645b);--y:#f2c230;--tint:light-dark(#f3ecdc,#1f2c23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Nunito,Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Poppins,sans-serif;line-height:1.1;margin:0 0 .35em;text-wrap:balance}
+h1{font-size:clamp(34px,5.5vw,52px)}h2{font-size:clamp(28px,4vw,38px);color:var(--g2)}h3{font-size:23px}
+p{margin:0 0 .8em}
+a{color:var(--g2)}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.top{position:sticky;top:0;z-index:10;background:var(--g);color:#fff;box-shadow:0 3px 0 var(--r)}
+.top .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px max(3vw,12px)}
+.top img{width:46px}.top b{font:800 20px/1 "Baloo 2",sans-serif}
+.top .sp{margin-left:auto;display:flex;align-items:center;gap:12px;font-weight:700;font-size:15px}
+.top a{color:#fff;font-size:15px;font-weight:700}
+.stars{color:var(--y);white-space:nowrap}
+.shell{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;padding:24px max(3vw,12px) 40px}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.idx{display:none}}
+.idx{position:sticky;top:84px;align-self:start;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px;max-height:calc(100vh - 110px);overflow:auto}
+.idx button{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:7px 10px;border-radius:10px;cursor:pointer;font-size:15px;font-weight:700;min-height:40px}
+.idx button:hover{background:var(--tint)}.idx button[aria-current=true]{background:var(--g);color:#fff}
+.idx .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.idx .ok{margin-left:auto;color:var(--y)}
+.page{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,44px);box-shadow:0 12px 30px rgba(60,40,10,.08);position:relative;overflow:hidden}
+.tag{display:inline-block;font-size:14px;font-weight:800;padding:4px 12px;border-radius:999px;color:#fff;margin-bottom:10px}
+.guide{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:end;margin:6px 0 22px}
+.guide img{width:120px;height:auto}
+.bubble{position:relative;background:var(--tint);border:2px solid var(--line);border-radius:18px;padding:12px 16px;font-weight:700;margin-bottom:40px}
+.bubble::after{content:"";position:absolute;left:-12px;bottom:18px;border:10px solid transparent;border-right-color:var(--line);border-left:0}
+@media(max-width:520px){.guide{grid-template-columns:80px minmax(0,1fr)}.guide img{width:80px}}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;min-height:48px;padding:10px 20px;border-radius:14px;border:0;font-weight:800;cursor:pointer;background:var(--g);color:#fff;text-decoration:none;font-size:17px}
+.btn.alt{background:var(--tint);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.red{background:var(--r)}.btn.gold{background:var(--y);color:#13294b}
+.btn:disabled{opacity:.4;cursor:default}
+/* capa */
+.cover{text-align:center;background:radial-gradient(circle at 50% 0,light-dark(#fff8df,#223326),var(--paper) 60%)}
+.cover .logo{width:min(260px,62%);display:block;margin:0 auto 6px}
+.cover .lema{font:800 clamp(20px,3vw,26px) "Baloo 2",sans-serif;color:var(--r)}
+.snow{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.cover .row{justify-content:center}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+/* história */
+.story{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:24px;align-items:start}
+.story img{width:100%;max-width:220px;justify-self:center}
+@media(max-width:700px){.story{grid-template-columns:1fr}.story img{max-width:150px}}
+.chap{font:800 15px Nunito,sans-serif;color:var(--r);margin-bottom:2px}
+.story p{font-size:19px}
+.note{font-size:15px;color:var(--soft);border-top:2px dashed var(--line);padding-top:10px;margin-top:10px}
+/* atividades */
+.q{margin:0 0 18px}.q b{display:block;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:48px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700}
+.opt:hover:not(:disabled){border-color:var(--g2)}
+.opt.ok{border-color:#2f8a4c;background:light-dark(#e2f4e6,#173a24)}.opt.no{border-color:var(--r);background:light-dark(#fbe5e2,#3f1d19)}
+.msg{min-height:1.6em;font-weight:800;margin-top:8px}.msg.ok{color:#2f8a4c}.msg.no{color:var(--r)}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.list li{display:flex;align-items:center;gap:10px;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 10px}
+.list li span{flex:1}
+.sm{min-width:44px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--paper);cursor:pointer;font-weight:800}
+.grid{display:grid;gap:4px;width:max-content;max-width:100%;touch-action:manipulation;user-select:none}
+.cell{width:clamp(28px,6.6vw,42px);aspect-ratio:1;border-radius:8px;border:2px solid var(--line);background:var(--bg);font:800 clamp(15px,2.6vw,20px) Nunito,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}
+.cell.sel{background:var(--y);color:#13294b;border-color:var(--y)}.cell.found{background:var(--g2);color:#fff;border-color:var(--g2)}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.words span{padding:4px 12px;border-radius:999px;background:var(--tint);font-weight:800;font-size:16px}
+.words span.done{text-decoration:line-through;opacity:.5}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.card{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:14px 16px}
+input[type=text],input[type=number],textarea{font:inherit;font-size:18px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--paper);color:var(--ink);min-height:48px}
+input[type=number]{width:110px}
+textarea{width:100%;min-height:160px;resize:vertical;line-height:1.6}
+.ic{width:52px;height:52px;display:inline-block;vertical-align:middle}.ic svg{width:100%;height:100%}
+.seq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+.seq .blank{width:52px;height:52px;border:3px dashed var(--soft);border-radius:12px;display:grid;place-items:center;font:800 24px "Baloo 2"}
+.opt.icon{padding:4px 8px}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.calc label{display:flex;align-items:center;gap:10px;font:800 22px "Baloo 2",sans-serif;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:8px 12px}
+.calc input{width:80px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;max-width:560px}
+.match .opt{width:100%}
+.match .opt.pick{border-color:var(--y);background:light-dark(#fff4cc,#3a3313)}
+/* desenho */
+.draw{position:relative;border:3px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;touch-action:none;aspect-ratio:4/3;max-width:820px}
+.draw canvas{position:absolute;inset:0;width:100%;height:100%}
+.draw img{position:absolute;inset:0;margin:auto;height:100%;pointer-events:none;display:none;mix-blend-mode:multiply}
+.pal{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0}
+.sw{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer}
+.sw.on{box-shadow:0 0 0 3px var(--ink)}
+.check{display:flex;gap:12px;align-items:center;cursor:pointer}
+.check input{width:28px;height:28px;accent-color:var(--g2);flex:none}
+.memo{display:flex;gap:8px;flex-wrap:wrap}.memo input{flex:1 1 220px}
+.jar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jar span{background:light-dark(#fff4cc,#3a3313);border:2px solid var(--y);border-radius:14px;padding:6px 12px;font-weight:700}
+.diploma{border:8px double var(--g2);border-radius:20px;padding:clamp(18px,4vw,40px);text-align:center;background:var(--paper)}
+.diploma img.l{width:130px}.diploma .nm{font:800 clamp(28px,5vw,44px) "Baloo 2",sans-serif;color:var(--r);border-bottom:3px dotted var(--line);display:inline-block;min-width:60%;padding:0 10px}
+@media print{.top,.idx,.nav,.noprint{display:none!important}.shell{display:block;padding:0}.page{border:0;box-shadow:none}body{background:#fff}}
+@media(prefers-reduced-motion:no-preference){.page{animation:in .3s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <img src="../img/logo-180.png" alt="Clube Roberto Ivens">
+  <b>Um Natal com Roberto Ivens</b>
+  <div class="sp"><span id="pg"></span><span class="stars" id="st" aria-live="polite"></span><a href="../#recursos">Voltar ao site</a></div>
+</div></header>
+<div class="shell">
+  <nav class="idx" id="idx" aria-label="Páginas do caderno"></nav>
+  <main><article class="page" id="page"></article>
+    <div class="nav"><button class="btn alt" id="prev" type="button">← Anterior</button><button class="btn" id="next" type="button">Seguinte →</button></div>
+  </main>
+</div>
+<script src="dados.js"></script>
+<script>
+{
+const D=window.NATAL,IC=window.NATAL_ICONES;
+const AREA={pt:['Português','#b8322a'],mat:['Matemática','#2456a6'],em:['Estudo do Meio','#2f7444'],en:['Inglês','#7a3e9d'],art:['Educação Artística','#d0731f'],ef:['Educação Física','#14857a'],cid:['Cidadania','#a07a10'],h:['História','#5b4636']};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={};try{S=JSON.parse(localStorage.getItem('natal-ivens')||'{}')}catch(e){}
+S.done=S.done||{};
+const save=()=>{try{localStorage.setItem('natal-ivens',JSON.stringify(S))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const guide=t=>`<div class="guide"><img src="img/ivens-cartoon.png" alt="Roberto Ivens"><div class="bubble">${t}</div></div>`;
+const head=(a,n,t,g)=>`<span class="tag" style="background:${AREA[a][1]}">${AREA[a][0]}</span><h2>${n}. ${t}</h2>${guide(g)}`;
+function done(id){if(!S.done[id]){S.done[id]=1;save();stars()}}
+
+const P=[
+ {id:'capa',t:'Capa',a:'h',r:capa},
+ {id:'h1',t:'A história (1)',a:'h',r:()=>story(0)},
+ {id:'h2',t:'A história (2)',a:'h',r:()=>story(2)},
+ {id:'a1',t:'Compreensão',a:'pt',act:1,r:compreensao},
+ {id:'a2',t:'Ordena a história',a:'pt',act:1,r:ordem},
+ {id:'a3',t:'Sopa de letras',a:'pt',act:1,r:sopa},
+ {id:'a4',t:'Postal ao Roberto',a:'pt',act:1,r:postal},
+ {id:'a5',t:'Problemas de Natal',a:'mat',act:1,r:problemas},
+ {id:'a6',t:'Padrões e cálculo',a:'mat',act:1,r:padroes},
+ {id:'a7',t:'Antes e agora',a:'em',act:1,r:antes},
+ {id:'a8',t:'Tradições dos Açores',a:'em',act:1,r:vf},
+ {id:'a9',t:'Christmas words',a:'en',act:1,r:ingles},
+ {id:'a10',t:'Desenha e pinta',a:'art',act:1,r:desenho},
+ {id:'a11',t:'Jogos de antigamente',a:'ef',act:1,r:jogos},
+ {id:'a12',t:'Desafio em família',a:'cid',act:1,r:desafio},
+ {id:'dip',t:'Diploma',a:'h',r:diploma}
+];
+const ACTS=P.filter(p=>p.act);
+let cur=0;
+function stars(){const n=ACTS.filter(p=>S.done[p.id]).length;document.getElementById('st').textContent=`★ ${n} de ${ACTS.length}`;renderIdx()}
+function renderIdx(){document.getElementById('idx').innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}" aria-current="${i===cur}"><span class="dot" style="background:${AREA[p.a][1]}"></span>${p.act?ACTS.indexOf(p)+1+'. ':''}${p.t}${S.done[p.id]?'<span class="ok">★</span>':''}</button>`).join('');
+ document.querySelectorAll('#idx button').forEach(b=>b.onclick=()=>go(+b.dataset.i))}
+function go(i){cur=Math.max(0,Math.min(P.length-1,i));const pg=document.getElementById('page');pg.innerHTML='';P[cur].r(pg);
+ document.getElementById('pg').textContent=`Página ${cur+1} de ${P.length}`;document.getElementById('prev').disabled=cur===0;
+ const nx=document.getElementById('next');nx.disabled=cur===P.length-1;nx.textContent=cur===0?'Começar →':'Seguinte →';
+ renderIdx();if(location.hash!=='#'+P[cur].id)history.replaceState(null,'','#'+P[cur].id);window.scrollTo({top:0})}
+document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+
+function capa(el){
+ el.classList.add('cover');
+ el.innerHTML=`<img class="logo" src="../img/logo-520.png" alt="Logótipo do Clube Roberto Ivens">
+ <h1>${D.titulo}</h1><p class="lema">${D.lema}</p><p style="max-width:56ch;margin:0 auto 18px">${D.subtitulo}. Lê a história da Matilde, descobre como era o Natal no tempo de Roberto Ivens e resolve 12 atividades. Em cada atividade ganhas uma estrela!</p>
+ <div class="row" style="margin-bottom:14px"><label style="font-weight:800">O meu nome: <input type="text" id="nome" maxlength="40" value="${esc(S.nome||'')}"></label></div>
+ <div class="row noprint"><button class="btn red" type="button" id="go1">Começar a história</button><a class="btn alt" href="caderno-natal.pdf" download="caderno-natal-roberto-ivens.pdf">Descarregar versão em PDF</a></div>`;
+ el.querySelector('#nome').oninput=e=>{S.nome=e.target.value;save()};
+ el.querySelector('#go1').onclick=()=>go(1);
+}
+function story(k){
+ const parts=D.historia.slice(k,k+2);
+ P[cur].el=null;
+ document.getElementById('page').innerHTML=`<span class="tag" style="background:${AREA.h[1]}">A história</span><h2>A estrela de Roberto Ivens</h2>
+ <div class="story"><div>${parts.map((c,i)=>`<div class="chap">Parte ${k+i+1}</div><h3>${c.t}</h3>${c.p.map(p=>`<p>${esc(p)}</p>`).join('')}`).join('')}
+ ${k===2?`<p class="note">${esc(D.nota)}</p>`:''}</div><img src="img/ivens-cartoon.png" alt="Roberto Ivens desenhado com uma lupa e um mapa"></div>`;
+}
+function compreensao(el){
+ el.innerHTML=head('pt',1,'Compreensão da história','Lembras-te bem da história? Escolhe a resposta certa em cada pergunta.')+
+ D.compreensao.map((q,i)=>`<div class="q" data-q="${i}"><b>${i+1}. ${esc(q[0])}</b><div class="opts">${shuffle(q[1]).map(o=>`<button type="button" class="opt">${esc(o)}</button>`).join('')}</div></div>`).join('')+`<div class="msg" id="m"></div>`;
+ let ok=new Set();
+ el.querySelectorAll('.q').forEach(q=>{const right=D.compreensao[q.dataset.q][1][0];q.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  if(b.textContent===right){q.querySelectorAll('.opt').forEach(x=>x.disabled=true);b.classList.add('ok');ok.add(q.dataset.q);
+   if(ok.size===D.compreensao.length){el.querySelector('#m').className='msg ok';el.querySelector('#m').textContent='Excelente leitura! Ganhaste uma estrela.';done('a1')}}
+  else{b.classList.add('no');b.disabled=true}})})
+}
+function ordem(el){
+ let o=shuffle(D.ordem.map((t,i)=>i));if(o.every((v,i)=>v===i))o.reverse();
+ const draw=()=>{el.querySelector('#lst').innerHTML=o.map((v,i)=>`<li><b>${i+1}</b><span>${esc(D.ordem[v])}</span><button type="button" class="sm" data-u="${i}" aria-label="Subir">↑</button><button type="button" class="sm" data-d="${i}" aria-label="Descer">↓</button></li>`).join('');
+  el.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const i=+b.dataset.u;if(i>0){[o[i-1],o[i]]=[o[i],o[i-1]];draw()}});
+  el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const i=+b.dataset.d;if(i<o.length-1){[o[i+1],o[i]]=[o[i],o[i+1]];draw()}})};
+ el.innerHTML=head('pt',2,'Ordena a história','As frases fugiram do lugar! Usa as setas para as pôr pela ordem em que aconteceram.')+`<ul class="list" id="lst"></ul><div class="row" style="margin-top:14px"><button class="btn" type="button" id="ck">Verificar</button></div><div class="msg" id="m"></div>`;
+ draw();
+ el.querySelector('#ck').onclick=()=>{const m=el.querySelector('#m');const n=o.filter((v,i)=>v===i).length;
+  if(n===o.length){m.className='msg ok';m.textContent='Perfeito! A história está pela ordem certa.';done('a2')}else{m.className='msg no';m.textContent=`Tens ${n} de ${o.length} no lugar certo. Tenta outra vez!`}};
+}
+function sopa(el){
+ const G=D.sopa.grid,N=G.length,W=D.sopa.words;let a=null;const found=new Set(S.sopa||[]);
+ el.innerHTML=head('pt',3,'Sopa de letras','Encontra 8 palavras da história! Carrega na primeira letra e depois na última. As palavras estão na horizontal e na vertical, sem acentos.')+
+ `<div class="grid" style="grid-template-columns:repeat(${N},auto)">${G.map((r,y)=>[...r].map((c,x)=>`<button type="button" class="cell" data-y="${y}" data-x="${x}">${c}</button>`).join('')).join('')}</div>
+ <div class="words" id="w"></div><div class="msg" id="m"></div>`;
+ const cell=(y,x)=>el.querySelector(`.cell[data-y="${y}"][data-x="${x}"]`);
+ const mark=w=>{const [[y0,x0],[y1,x1]]=W[w];const dy=Math.sign(y1-y0),dx=Math.sign(x1-x0);for(let i=0;i<w.length;i++)cell(y0+dy*i,x0+dx*i).classList.add('found')};
+ const words=()=>{el.querySelector('#w').innerHTML=Object.keys(W).map(w=>`<span class="${found.has(w)?'done':''}">${w}</span>`).join('');
+  if(found.size===Object.keys(W).length){el.querySelector('#m').className='msg ok';el.querySelector('#m').textContent='Encontraste todas! Muito bem.';done('a3')}};
+ found.forEach(mark);words();
+ el.querySelectorAll('.cell').forEach(b=>b.onclick=()=>{const p=[+b.dataset.y,+b.dataset.x];
+  if(!a){a=p;b.classList.add('sel');return}
+  cell(a[0],a[1]).classList.remove('sel');
+  const hit=Object.keys(W).find(w=>{const [s,e]=W[w];return (s[0]==a[0]&&s[1]==a[1]&&e[0]==p[0]&&e[1]==p[1])||(e[0]==a[0]&&e[1]==a[1]&&s[0]==p[0]&&s[1]==p[1])});
+  a=null;const m=el.querySelector('#m');
+  if(hit&&!found.has(hit)){found.add(hit);S.sopa=[...found];save();mark(hit);m.className='msg ok';m.textContent=`Boa! Encontraste ${hit}.`;words()}
+  else if(!hit){m.className='msg no';m.textContent='Essa não é uma das palavras. Tenta outra vez!'}});
+}
+function postal(el){
+ el.innerHTML=head('pt',4,'Um postal para Roberto Ivens','O Roberto passou o Natal longe da família. Escreve-lhe um postal a contar como é o teu Natal em família!')+
+ `<div class="two"><div class="card"><b>Ideias para o teu postal</b><ul style="margin:.4em 0 0;padding-left:1.2em"><li>Com quem passas o Natal?</li><li>O que fazem juntos?</li><li>Qual é o teu doce de Natal preferido?</li><li>Qual é a tua melhor memória de Natal?</li></ul><p style="margin-top:10px;font-size:15px;color:var(--soft)">Não te esqueças: começa com «Querido Roberto,» e termina com a tua assinatura.</p></div>
+ <div><label for="pt" style="font-weight:800">O meu postal</label><textarea id="pt" placeholder="Querido Roberto,">${esc(S.postal||'')}</textarea><div class="row" style="justify-content:space-between;align-items:center;margin-top:8px"><span id="wc" style="color:var(--soft)"></span><button class="btn" type="button" id="ok">Terminei o postal</button></div><div class="msg" id="m"></div></div></div>`;
+ const t=el.querySelector('#pt'),wc=()=>{const n=(t.value.trim().match(/\S+/g)||[]).length;el.querySelector('#wc').textContent=`${n} palavra${n===1?'':'s'}`;return n};wc();
+ t.oninput=()=>{S.postal=t.value;save();wc()};
+ el.querySelector('#ok').onclick=()=>{const m=el.querySelector('#m');if(wc()>=15){m.className='msg ok';m.textContent='Que postal bonito! Ganhaste uma estrela.';done('a4')}else{m.className='msg no';m.textContent='Escreve um pouco mais: pelo menos 15 palavras.'}};
+}
+function problemas(el){
+ el.innerHTML=head('mat',5,'Problemas de Natal','Lê com atenção, faz as contas no teu caderno e escreve a resposta.')+
+ D.problemas.map((p,i)=>`<div class="q card" style="margin-bottom:12px"><b>${i+1}. ${esc(p[0])}</b><label style="display:flex;align-items:center;gap:10px">Resposta: <input type="number" inputmode="numeric" data-i="${i}"> ${p[2]}</label><div class="msg" data-m="${i}"></div></div>`).join('')+
+ `<button class="btn" type="button" id="ck">Verificar</button>`;
+ el.querySelector('#ck').onclick=()=>{let n=0;el.querySelectorAll('input').forEach(inp=>{const i=+inp.dataset.i,m=el.querySelector(`[data-m="${i}"]`),ok=+inp.value===D.problemas[i][1]&&inp.value!=='';
+  m.className='msg '+(ok?'ok':'no');m.textContent=ok?'Certo!':(inp.value===''?'Falta responder.':'Ainda não. Volta a fazer a conta.');if(ok)n++});
+  if(n===D.problemas.length)done('a5')};
+}
+function padroes(el){
+ el.innerHTML=head('mat',6,'Padrões e cálculo mental','Primeiro descobre o que vem a seguir em cada sequência. Depois faz as contas de cabeça!')+
+ `<h3>Que figura vem a seguir?</h3>`+D.padroes.map((p,i)=>`<div class="q" data-p="${i}"><div class="seq">${p[0].map(k=>`<span class="ic">${IC[k]}</span>`).join('')}<span class="blank">?</span></div><div class="opts">${p[2].map(k=>`<button type="button" class="opt icon" data-k="${k}" aria-label="${k}"><span class="ic">${IC[k]}</span></button>`).join('')}</div></div>`).join('')+
+ `<h3 style="margin-top:20px">Cálculo mental</h3><div class="calc">${D.calculo.map((c,i)=>`<label>${c[0]} = <input type="number" inputmode="numeric" data-c="${i}"></label>`).join('')}</div>
+ <div class="row" style="margin-top:14px"><button class="btn" type="button" id="ck">Verificar contas</button></div><div class="msg" id="m"></div>`;
+ const okP=new Set();let okC=false;const fin=()=>{if(okP.size===D.padroes.length&&okC)done('a6')};
+ el.querySelectorAll('[data-p]').forEach(q=>{const r=D.padroes[q.dataset.p][1];q.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  if(b.dataset.k===r){b.classList.add('ok');q.querySelectorAll('.opt').forEach(x=>x.disabled=true);q.querySelector('.blank').innerHTML=`<span class="ic">${IC[r]}</span>`;okP.add(q.dataset.p);fin()}else{b.classList.add('no');b.disabled=true}})});
+ el.querySelector('#ck').onclick=()=>{let n=0;el.querySelectorAll('[data-c]').forEach(inp=>{const ok=inp.value!==''&&+inp.value===D.calculo[inp.dataset.c][1];inp.style.borderColor=ok?'#2f8a4c':'var(--r)';if(ok)n++});
+  const m=el.querySelector('#m');okC=n===D.calculo.length;m.className='msg '+(okC?'ok':'no');m.textContent=okC?'Todas certas! És um craque do cálculo.':`${n} de ${D.calculo.length} certas. As vermelhas precisam de nova tentativa.`;fin()};
+}
+function antes(el){
+ el.innerHTML=head('em',7,'Antes e agora','No tempo do Roberto Ivens (por volta de 1850) havia muitas coisas que hoje não usamos, e não havia outras que hoje temos. Isto já existia?')+
+ `<ul class="list">${D.antes.map((a,i)=>`<li data-i="${i}"><span>${esc(a[0])}</span><button type="button" class="opt" data-v="1">Já existia</button><button type="button" class="opt" data-v="0">Ainda não</button></li>`).join('')}</ul><div class="msg" id="m"></div>`;
+ let n=0;el.querySelectorAll('li').forEach(li=>{const r=D.antes[li.dataset.i][1];li.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  if((b.dataset.v==='1')===r){b.classList.add('ok');li.querySelectorAll('.opt').forEach(x=>x.disabled=true);n++;
+   if(n===D.antes.length){el.querySelector('#m').className='msg ok';el.querySelector('#m').textContent='Muito bem! Já sabes como era a vida no tempo do Roberto Ivens.';done('a7')}}else{b.classList.add('no');b.disabled=true}})});
+}
+function vf(el){
+ el.innerHTML=head('em',8,'Tradições de Natal nos Açores','Verdadeiro ou falso? Pensa no que aprendeste na história e no que fazes em casa.')+
+ `<ul class="list">${D.vf.map((a,i)=>`<li data-i="${i}"><span>${esc(a[0])}</span><button type="button" class="opt" data-v="1">V</button><button type="button" class="opt" data-v="0">F</button></li>`).join('')}</ul><div class="msg" id="m"></div>
+ <p class="note">Sabias? A Missa do Galo celebra-se à meia-noite, entre 24 e 25 de dezembro.</p>`;
+ let n=0;el.querySelectorAll('li').forEach(li=>{const r=D.vf[li.dataset.i][1];li.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  if((b.dataset.v==='1')===r){b.classList.add('ok');li.querySelectorAll('.opt').forEach(x=>x.disabled=true);n++;
+   if(n===D.vf.length){el.querySelector('#m').className='msg ok';el.querySelector('#m').textContent='Acertaste em todas!';done('a8')}}else{b.classList.add('no');b.disabled=true}})});
+}
+function ingles(el){
+ const en=shuffle(D.ingles.map(x=>x[0])),pt=shuffle(D.ingles.map(x=>x[1]));let pick=null,n=0;
+ el.innerHTML=head('en',9,'Christmas words','Hello! Liga cada palavra em inglês à palavra em português. Carrega numa palavra de cada coluna.')+
+ `<div class="match"><b>English</b><b>Português</b>${en.map((w,i)=>`<button type="button" class="opt" data-en="${w}" style="grid-column:1;grid-row:${i+2}">${w}</button><button type="button" class="opt" data-pt="${pt[i]}" style="grid-column:2;grid-row:${i+2}">${pt[i]}</button>`).join('')}</div><div class="msg" id="m"></div>`;
+ const m=el.querySelector('#m');
+ el.querySelectorAll('[data-en]').forEach(b=>b.onclick=()=>{el.querySelectorAll('[data-en]').forEach(x=>x.classList.remove('pick'));pick=b;b.classList.add('pick')});
+ el.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{if(!pick){m.className='msg no';m.textContent='Primeiro escolhe uma palavra em inglês.';return}
+  const ok=D.ingles.find(x=>x[0]===pick.dataset.en)[1]===b.dataset.pt;
+  if(ok){pick.classList.remove('pick');pick.classList.add('ok');b.classList.add('ok');pick.disabled=b.disabled=true;n++;m.className='msg ok';m.textContent=`Great! ${pick.dataset.en} = ${b.dataset.pt}`;
+   if(n===D.ingles.length){m.textContent='Well done! Ganhaste uma estrela.';done('a9')}}else{m.className='msg no';m.textContent='Try again!'}pick=null});
+}
+function desenho(el){
+ el.innerHTML=head('art',10,'Desenha e pinta','Desenha a tua melhor memória de Natal em família. Ou carrega em «Pintar o Roberto» e dá cor ao meu desenho. Olha: perdi as botas! Desenha-me umas botas de explorador.')+
+ `<div class="row"><button type="button" class="btn alt" id="mode">Pintar o Roberto</button><button type="button" class="btn alt" id="clr">Apagar tudo</button><a class="btn alt" id="sv" href="#" download="o-meu-desenho-de-natal.png">Guardar desenho</a></div>
+ <div class="pal" id="pal"></div><div class="draw" id="dw"><canvas id="cv"></canvas><img src="img/ivens-colorir.png" alt="" id="ov"></div>
+ <div class="row" style="margin-top:12px"><button class="btn" type="button" id="ok">Terminei o meu desenho</button></div><div class="msg" id="m"></div>`;
+ const cols=['#1f2a23','#b8322a','#e0645b','#f2c230','#f2a430','#2f7444','#7fc48f','#2456a6','#8fc0ea','#7a3e9d','#7a4a24','#e8c39e','#ffffff'];
+ let col=cols[1],size=8,drawing=false,last=null,used=false;
+ const pal=el.querySelector('#pal');pal.innerHTML=cols.map(c=>`<button type="button" class="sw${c===col?' on':''}" style="background:${c}" data-c="${c}" aria-label="Cor ${c}"></button>`).join('')+
+  `<label style="margin-left:8px;font-weight:700">Pincel <input type="range" min="2" max="30" value="8" id="sz"></label>`;
+ pal.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{col=b.dataset.c;pal.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===b))});
+ pal.querySelector('#sz').oninput=e=>size=+e.target.value;
+ const cv=el.querySelector('#cv'),ctx=cv.getContext('2d'),dw=el.querySelector('#dw');
+ const fit=()=>{const r=dw.getBoundingClientRect(),d=devicePixelRatio||1;const img=cv.width?ctx.getImageData(0,0,cv.width,cv.height):null;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);ctx.fillStyle='#fff';ctx.fillRect(0,0,r.width,r.height);if(img)ctx.putImageData(img,0,0)};
+ cv.width=0;fit();const ro=new ResizeObserver(()=>{});ro.observe(dw);
+ const pos=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+ cv.onpointerdown=e=>{drawing=true;last=pos(e);cv.setPointerCapture(e.pointerId);dot(last)};
+ cv.onpointermove=e=>{if(!drawing)return;const p=pos(e);ctx.strokeStyle=col;ctx.lineWidth=size;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(...last);ctx.lineTo(...p);ctx.stroke();last=p;used=true};
+ cv.onpointerup=cv.onpointercancel=()=>drawing=false;
+ function dot(p){ctx.fillStyle=col;ctx.beginPath();ctx.arc(p[0],p[1],size/2,0,7);ctx.fill();used=true}
+ const ov=el.querySelector('#ov');el.querySelector('#mode').onclick=e=>{const on=ov.style.display!=='block';ov.style.display=on?'block':'none';e.target.textContent=on?'Desenho livre':'Pintar o Roberto'};
+ el.querySelector('#clr').onclick=()=>{const r=dw.getBoundingClientRect();ctx.fillStyle='#fff';ctx.fillRect(0,0,r.width,r.height)};
+ el.querySelector('#sv').onclick=e=>{const out=document.createElement('canvas');out.width=cv.width;out.height=cv.height;const o=out.getContext('2d');o.drawImage(cv,0,0);
+  if(ov.style.display==='block'&&ov.complete){const h=out.height,w=ov.naturalWidth*h/ov.naturalHeight;o.globalCompositeOperation='multiply';o.drawImage(ov,(out.width-w)/2,0,w,h)}
+  try{e.currentTarget.href=out.toDataURL('image/png')}catch(err){}};
+ el.querySelector('#ok').onclick=()=>{const m=el.querySelector('#m');if(used){m.className='msg ok';m.textContent='Que obra de arte! Ganhaste uma estrela.';done('a10')}else{m.className='msg no';m.textContent='Primeiro faz o teu desenho!'}};
+}
+function jogos(el){
+ S.jogos=S.jogos||{};
+ el.innerHTML=head('ef',11,'Jogos de antigamente','No meu tempo não havia consolas, mas brincávamos muito! Joga pelo menos 2 destes jogos com a tua família ou amigos e marca os que jogaste.')+
+ `<div class="two">${D.jogos.map((j,i)=>`<label class="card check"><input type="checkbox" data-i="${i}" ${S.jogos[i]?'checked':''}><span><b>${esc(j[0])}</b><br><span style="font-size:16px;color:var(--soft)">${esc(j[1])}</span></span></label>`).join('')}</div><div class="msg" id="m"></div>`;
+ const upd=()=>{const n=Object.values(S.jogos).filter(Boolean).length,m=el.querySelector('#m');if(n>=2){m.className='msg ok';m.textContent=`Jogaste ${n} jogo${n>1?'s':''} de antigamente. Boa!`;done('a11')}else{m.className='msg';m.textContent=`Jogos marcados: ${n} de 2.`}};
+ el.querySelectorAll('input').forEach(c=>c.onchange=()=>{S.jogos[c.dataset.i]=c.checked;save();upd()});upd();
+}
+function desafio(el){
+ S.des=S.des||{};S.jar=S.jar||[];
+ el.innerHTML=head('cid',12,'Desafio: Natal em família','Estas férias, faz estas atividades com a tua família, longe dos ecrãs. Marca as que já fizeste e guarda as tuas memórias no frasco!')+
+ `<ul class="list">${D.desafios.map((d,i)=>`<li><label class="check" style="flex:1"><input type="checkbox" data-i="${i}" ${S.des[i]?'checked':''}><span>${esc(d)}</span></label></li>`).join('')}</ul>
+ <h3 style="margin-top:22px">O frasco das memórias</h3><p>Escreve uma memória feliz destas férias e guarda-a no frasco.</p>
+ <div class="memo"><input type="text" id="mi" maxlength="120" placeholder="Ex.: Fiz filhoses com a avó"><button class="btn gold" type="button" id="ma">Guardar no frasco</button></div><div class="jar" id="jar"></div><div class="msg" id="m"></div>`;
+ const upd=()=>{const n=Object.values(S.des).filter(Boolean).length,m=el.querySelector('#m');el.querySelector('#jar').innerHTML=S.jar.map(t=>`<span>${esc(t)}</span>`).join('');
+  if(n>=5){m.className='msg ok';m.textContent=`${n} de ${D.desafios.length} atividades feitas. És um Guardião das Memórias!`;done('a12')}else{m.className='msg';m.textContent=`Atividades feitas: ${n} de ${D.desafios.length}. Faz pelo menos 5 para ganhar a estrela.`}};
+ el.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{S.des[c.dataset.i]=c.checked;save();upd()});
+ const add=()=>{const i=el.querySelector('#mi'),v=i.value.trim();if(!v)return;S.jar.push(v);i.value='';save();upd()};
+ el.querySelector('#ma').onclick=add;el.querySelector('#mi').onkeydown=e=>{if(e.key==='Enter')add()};upd();
+}
+function diploma(el){
+ const n=ACTS.filter(p=>S.done[p.id]).length;
+ el.innerHTML=`<div class="diploma"><img class="l" src="../img/logo-180.png" alt="Clube Roberto Ivens"><h1 style="margin-top:8px">Diploma de Guardião das Memórias de Natal</h1>
+ <p>O Clube Roberto Ivens atribui este diploma a</p><p class="nm" id="dn">${esc(S.nome||'')||'&nbsp;'}</p>
+ <p style="margin-top:14px">por ter descoberto que as melhores memórias se fazem em família, tal como no tempo de Roberto Ivens.</p>
+ <p style="font:800 28px 'Baloo 2';color:var(--y)">${'★'.repeat(n)}<span style="opacity:.25">${'★'.repeat(ACTS.length-n)}</span></p><p>${n} de ${ACTS.length} estrelas</p>
+ <div style="display:flex;justify-content:center;align-items:end;gap:20px;margin-top:10px"><img src="img/ivens-cartoon.png" alt="" style="width:110px"><span style="font-size:15px;color:var(--soft)">Escola Básica Roberto Ivens · Natal de ${new Date().getFullYear()}</span></div></div>
+ <div class="row noprint" style="margin-top:16px;justify-content:center"><label style="font-weight:800">Nome: <input type="text" id="nm" maxlength="40" value="${esc(S.nome||'')}"></label><button class="btn red" type="button" id="pr">Imprimir diploma</button></div>
+ ${n<ACTS.length?`<p class="noprint" style="text-align:center;color:var(--soft);margin-top:10px">Faltam ${ACTS.length-n} estrelas. Volta às atividades que ainda não têm ★ no índice.</p>`:''}`;
+ el.querySelector('#nm').oninput=e=>{S.nome=e.target.value;save();el.querySelector('#dn').textContent=S.nome||' '};
+ el.querySelector('#pr').onclick=()=>{try{window.print()}catch(e){}};
+}
+const start=P.findIndex(p=>'#'+p.id===location.hash);
+stars();go(start<0?0:start);
+}
+</script>
+</body>
+</html>
