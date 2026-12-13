@@ -118,7 +118,7 @@ footer{background:var(--g);color:#dfeadf;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
 footer img{width:60px}
 .ivens{width:min(240px,60%);display:block;margin:0 auto}
-@media(max-width:600px){article.card[style*="130px"]{grid-template-columns:1fr!important}article.card[style*="130px"]>img{display:none}a.natal{grid-template-columns:70px minmax(0,1fr)!important}a.natal img{width:70px!important}}
+@media(max-width:600px){.natal{grid-template-columns:1fr!important}.natal>img{display:none}}
 </style>
 </head>
 <body>
@@ -214,12 +214,18 @@ footer img{width:60px}
     <button role="tab" aria-selected="false" data-sub="dig">Materiais digitais</button>
   </div>
   <div id="imp">
-    <article class="card" style="border:3px solid var(--y);margin-bottom:18px;display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:18px;align-items:center">
-      <div><span style="font-weight:800;color:#b8322a">Novo · Natal</span><h3 style="margin-top:.2em">Caderno de Natal – Um Natal com Roberto Ivens (1.º ciclo)</h3>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));margin-bottom:18px">
+    <article class="card" style="border:3px solid var(--y)">
+      <span style="font-weight:800;color:#b8322a">Novo · Natal · 1.º e 2.º anos</span><h3 style="margin-top:.2em">O Natal da Matilde</h3>
+      <p style="color:var(--soft)">16 páginas com muitas imagens: história curta, letra inicial, palmas, cobrir letras, contar, juntar, padrões, pintar e mexer.</p>
+      <div class="row"><a class="btn green" href="natal/1-2-anos/caderno-natal-1-2-anos-livrete.pdf" download="caderno-natal-1-2-anos-livrete.pdf">Descarregar livrete A5</a><a class="btn ghost" href="natal/1-2-anos/caderno-natal-1-2-anos.pdf" download="caderno-natal-1-2-anos-A4.pdf">Descarregar A4</a></div>
+      <p style="margin:10px 0 0;font-size:14px;color:var(--soft)">Versão digital com leitura em voz alta: <a href="natal/1-2-anos/">abrir</a></p></article>
+    <article class="card" style="border:3px solid var(--y)">
+      <span style="font-weight:800;color:#b8322a">Novo · Natal · 3.º e 4.º anos</span><h3 style="margin-top:.2em">Um Natal com Roberto Ivens</h3>
       <p style="color:var(--soft)">16 páginas: a história da Matilde e do Natal de 1884 de Roberto Ivens, 12 atividades de todas as áreas, diploma e soluções.</p>
-      <div class="row"><a class="btn green" href="natal/caderno-natal-livrete.pdf" download="caderno-natal-roberto-ivens-livrete.pdf">Descarregar livrete A5 (caderno)</a><a class="btn ghost" href="natal/caderno-natal.pdf" download="caderno-natal-roberto-ivens-A4.pdf">Descarregar A4 (folhas soltas)</a></div>
-      <p style="margin:10px 0 0;font-size:14px;color:var(--soft)">Também há uma <a href="natal/">versão digital</a> para fazer no computador.</p></div>
-      <img src="natal/img/ivens-cartoon.png" alt="" style="width:130px"></article>
+      <div class="row"><a class="btn green" href="natal/caderno-natal-livrete.pdf" download="caderno-natal-3-4-anos-livrete.pdf">Descarregar livrete A5</a><a class="btn ghost" href="natal/caderno-natal.pdf" download="caderno-natal-3-4-anos-A4.pdf">Descarregar A4</a></div>
+      <p style="margin:10px 0 0;font-size:14px;color:var(--soft)">Versão digital com leitura em voz alta: <a href="natal/">abrir</a></p></article>
+    </div>
     <div class="grid" id="cads" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))"></div>
     <div class="note" style="margin-top:20px"><b>Como imprimir o caderno (livrete A5)</b>
       <ol><li>Descarrega e abre o PDF «Livrete» e escolhe imprimir em <b>A4, frente e verso</b>, virando pela <b>margem curta</b>.</li>
@@ -228,11 +234,11 @@ footer img{width:60px}
       <p style="margin:.6em 0 0">Preferes folhas soltas? Usa o PDF «A4», uma atividade por folha.</p></div>
   </div>
   <div id="dig" hidden>
-    <a class="card go natal" href="natal/" style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;align-items:center;margin-bottom:30px;border:3px solid var(--y)">
+    <div class="card natal" style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;align-items:center;margin-bottom:30px;border:3px solid var(--y)">
       <img src="natal/img/ivens-cartoon.png" alt="" style="width:110px">
-      <div><span style="font-weight:800;color:#b8322a">Novo · Natal</span><h2 style="margin:.1em 0 .25em">Caderno de Natal digital: Um Natal com Roberto Ivens</h2>
-      <p style="margin:0;color:var(--soft)">Uma história sobre as memórias que se criam em família e 12 atividades para fazer no computador: Português, Matemática, Estudo do Meio, Inglês, Educação Artística, Educação Física e Cidadania.</p>
-      <span class="btn green" style="margin-top:12px">Abrir o caderno de Natal</span></div></a>
+      <div><span style="font-weight:800;color:#b8322a">Novo · Natal</span><h2 style="margin:.1em 0 .25em">Cadernos de Natal digitais</h2>
+      <p style="margin:0;color:var(--soft)">Para fazer no computador ou no tablet. A história e os enunciados podem ser ouvidos em voz alta, para quem ainda não sabe ler.</p>
+      <div class="row" style="margin-top:12px"><a class="btn green" href="natal/1-2-anos/">1.º e 2.º anos: O Natal da Matilde</a><a class="btn green" href="natal/">3.º e 4.º anos: Um Natal com Roberto Ivens</a></div></div></div>
     <h2>Desafio: A Grande Expedição</h2>
     <p>Percorre a rota de Roberto Ivens, de Ponta Delgada até à contra-costa de África. Em cada etapa respondes a 3 perguntas e ganhas um instrumento de explorador. Tens 3 lanternas: cuidado para não as apagares todas!</p>
     <div class="game" id="game"></div>

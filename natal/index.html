@@ -109,6 +109,17 @@ textarea{width:100%;min-height:160px;resize:vertical;line-height:1.6}
 .jar span{background:light-dark(#fff4cc,#3a3313);border:2px solid var(--y);border-radius:14px;padding:6px 12px;font-weight:700}
 .diploma{border:8px double var(--g2);border-radius:20px;padding:clamp(18px,4vw,40px);text-align:center;background:var(--paper)}
 .diploma img.l{width:130px}.diploma .nm{font:800 clamp(28px,5vw,44px) "Baloo 2",sans-serif;color:var(--r);border-bottom:3px dotted var(--line);display:inline-block;min-width:60%;padding:0 10px}
+.say{display:inline-flex;align-items:center;gap:6px;min-width:44px;min-height:44px;padding:6px 10px;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:var(--g2);cursor:pointer;font-weight:800;font-size:15px;vertical-align:middle;flex:none}
+.say:hover{border-color:var(--g2)}.say.on{background:var(--g2);color:#fff;border-color:var(--g2)}
+.say.big{min-height:52px;padding:8px 18px;font-size:17px;background:var(--g2);color:#fff;border-color:var(--g2)}
+.reading{background:light-dark(#fff1b8,#4a4216)!important;border-radius:8px;box-shadow:0 0 0 4px light-dark(#fff1b8,#4a4216)}
+.bubble .say{float:right;margin:-4px -6px 4px 10px}
+.qh{display:flex;align-items:center;gap:8px}.qh b{margin:0!important}
+.tts{display:flex;align-items:center;gap:6px}
+.tts button{min-height:36px;border-radius:999px;border:0;padding:4px 12px;font-weight:800;font-size:14px;cursor:pointer;background:rgba(255,255,255,.15);color:#fff}
+.tts button[aria-pressed=true]{background:var(--y);color:#13294b}
+#ttsmsg{background:var(--y);color:#13294b;font-weight:700;padding:8px 14px;text-align:center}
+@media(max-width:640px){.top .in{flex-wrap:wrap}.top .sp{margin-left:0;width:100%;justify-content:space-between}}
 @media print{.top,.idx,.nav,.noprint{display:none!important}.shell{display:block;padding:0}.page{border:0;box-shadow:none}body{background:#fff}}
 @media(prefers-reduced-motion:no-preference){.page{animation:in .3s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 </style>
@@ -117,8 +128,8 @@ textarea{width:100%;min-height:160px;resize:vertical;line-height:1.6}
 <header class="top"><div class="in">
   <img src="../img/logo-180.png" alt="Clube Roberto Ivens">
   <b>Um Natal com Roberto Ivens</b>
-  <div class="sp"><span id="pg"></span><span class="stars" id="st" aria-live="polite"></span><a href="../#recursos">Voltar ao site</a></div>
-</div></header>
+  <div class="sp"><span class="tts"><button type="button" id="slow" aria-pressed="false">Ler devagar</button><button type="button" id="stop">Parar</button></span><span id="pg"></span><span class="stars" id="st" aria-live="polite"></span><a href="../#recursos">Voltar ao site</a></div>
+</div><div id="ttsmsg" hidden>Este browser não consegue ler em voz alta. Experimenta o Chrome ou o Edge, ou um tablet Android ou iPad.</div></header>
 <div class="shell">
   <nav class="idx" id="idx" aria-label="Páginas do caderno"></nav>
   <main><article class="page" id="page"></article>
@@ -126,6 +137,7 @@ textarea{width:100%;min-height:160px;resize:vertical;line-height:1.6}
   </main>
 </div>
 <script src="dados.js"></script>
+<script src="tts.js"></script>
 <script>
 {
 const D=window.NATAL,IC=window.NATAL_ICONES;
@@ -162,7 +174,7 @@ let cur=0;
 function stars(){const n=ACTS.filter(p=>S.done[p.id]).length;document.getElementById('st').textContent=`★ ${n} de ${ACTS.length}`;renderIdx()}
 function renderIdx(){document.getElementById('idx').innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}" aria-current="${i===cur}"><span class="dot" style="background:${AREA[p.a][1]}"></span>${p.act?ACTS.indexOf(p)+1+'. ':''}${p.t}${S.done[p.id]?'<span class="ok">★</span>':''}</button>`).join('');
  document.querySelectorAll('#idx button').forEach(b=>b.onclick=()=>go(+b.dataset.i))}
-function go(i){cur=Math.max(0,Math.min(P.length-1,i));const pg=document.getElementById('page');pg.innerHTML='';P[cur].r(pg);
+function go(i){TTS.stop();cur=Math.max(0,Math.min(P.length-1,i));const pg=document.getElementById('page');pg.innerHTML='';P[cur].r(pg);addAudio(pg);
  document.getElementById('pg').textContent=`Página ${cur+1} de ${P.length}`;document.getElementById('prev').disabled=cur===0;
  const nx=document.getElementById('next');nx.disabled=cur===P.length-1;nx.textContent=cur===0?'Começar →':'Seguinte →';
  renderIdx();if(location.hash!=='#'+P[cur].id)history.replaceState(null,'','#'+P[cur].id);window.scrollTo({top:0})}
@@ -332,6 +344,34 @@ function diploma(el){
  el.querySelector('#nm').oninput=e=>{S.nome=e.target.value;save();el.querySelector('#dn').textContent=S.nome||' '};
  el.querySelector('#pr').onclick=()=>{try{window.print()}catch(e){}};
 }
+
+/* ===== Áudio: botões de ouvir ===== */
+function addAudio(el){
+ const T=x=>x.textContent.replace(/\s+/g,' ').trim();
+ // história
+ const ps=[...el.querySelectorAll('.story h3, .story p:not(.note)')];
+ if(ps.length){const b=TTS.btn('Ouvir a história',()=>ps.map(p=>({text:T(p),el:p})),'big');b.style.margin='0 0 14px';el.querySelector('.story').before(b)}
+ // balão do Roberto
+ el.querySelectorAll('.bubble').forEach(bb=>{const txt=T(bb);bb.prepend(TTS.btn('',()=>[{text:txt,el:bb}]))});
+ // perguntas (com as opções)
+ el.querySelectorAll('.q > b').forEach(b=>{const q=b.parentElement,ops=[...q.querySelectorAll('.opts .opt')].map(o=>T(o)).filter(Boolean);
+  const w=document.createElement('div');w.className='qh';b.before(w);w.append(TTS.btn('',()=>[{text:T(b),el:b},...(ops.length?[{text:'As opções são: '+ops.join('; ')+'.'}]:[])]),b)});
+ // frases em listas (ordenar, antes e agora, V/F, desafio)
+ el.querySelectorAll('.list li').forEach(li=>{const s=li.querySelector('span');if(s)li.prepend(TTS.btn('',()=>[{text:T(s),el:s}]))});
+ // jogos de antigamente
+ el.querySelectorAll('label.card').forEach(c=>{const s=c.querySelector('span');c.append(TTS.btn('',()=>[{text:T(s),el:c}]))});
+ // inglês: dizer as palavras em inglês e em português
+ el.querySelectorAll('[data-en]').forEach(b=>b.addEventListener('click',()=>TTS.say(b.dataset.en,'en-GB')));
+ el.querySelectorAll('[data-pt]').forEach(b=>b.addEventListener('click',()=>TTS.say(b.dataset.pt,'pt-PT')));
+ // capa
+ const cv=el.querySelector('.cover h1');if(cv){const b=TTS.btn('Ouvir',()=>[{text:T(cv)},{text:T(el.querySelector('.lema'))},{text:T(el.querySelector('.lema').nextElementSibling)}]);b.style.marginBottom='12px';el.querySelector('.lema').nextElementSibling.after(b)}
+ // diploma
+ const dp=el.querySelector('.diploma');if(dp){dp.before(Object.assign(TTS.btn('Ouvir o diploma',()=>[...dp.querySelectorAll('h1,p')].map(p=>({text:T(p),el:p}))),{style:'margin-bottom:12px'}))}
+}
+document.getElementById('stop').onclick=()=>TTS.stop();
+document.getElementById('slow').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);TTS.rate=on?0.7:0.9;S.slow=on;save()};
+if(S.slow){document.getElementById('slow').setAttribute('aria-pressed','true');TTS.rate=0.7}
+if(!TTS.available())document.getElementById('ttsmsg').hidden=false;
 const start=P.findIndex(p=>'#'+p.id===location.hash);
 stars();go(start<0?0:start);
 }

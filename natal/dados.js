@@ -1,7 +1,7 @@
 /* Conteúdos do Caderno de Natal — usados pela versão digital e pela versão PDF */
 window.NATAL = {
 titulo: "Um Natal com Roberto Ivens",
-subtitulo: "Caderno de atividades de Natal · 1.º ciclo",
+subtitulo: "Caderno de atividades de Natal · 3.º e 4.º anos",
 lema: "As melhores memórias fazem-se em família",
 
 historia: [

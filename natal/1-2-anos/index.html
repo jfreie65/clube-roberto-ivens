@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O Natal da Matilde</title>
+<link rel="icon" href="../../img/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+/* VOICE: muito simples e alegre, para crianças que ainda estão a aprender a ler.
+   IDEA: um caderno que fala: o Roberto Ivens lê tudo em voz alta e as respostas são imagens.
+   PICTURE: pictogramas grandes de Natal e o cartoon do Roberto como guia.
+   COLOUR and TYPE: verde do clube, vermelho de Natal, dourado; Baloo 2 grande e redondo.
+   LAYOUT: um item de cada vez, botões enormes, poucas palavras no ecrã. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f1e6,#0f1813);--paper:light-dark(#fffdf8,#18231c);--ink:light-dark(#1f2a23,#eef1ea);--soft:light-dark(#5b675f,#aab5ad);
+--line:light-dark(#e6dcc8,#2c3c31);--g:#1e5631;--g2:light-dark(#2f7444,#66b57f);--r:light-dark(#b8322a,#e0645b);--y:#f2c230;--tint:light-dark(#f3ecdc,#1f2c23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.5 Nunito,Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Poppins,sans-serif;line-height:1.1;margin:0 0 .3em;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,56px)}h2{font-size:clamp(28px,4.4vw,40px);color:var(--g2)}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:4px solid var(--y);outline-offset:2px}
+.top{position:sticky;top:0;z-index:10;background:var(--g);color:#fff;box-shadow:0 3px 0 var(--r)}
+.top .in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:8px max(3vw,12px)}
+.top img{width:46px}.top b{font:800 21px/1 "Baloo 2",sans-serif}
+.top .sp{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:800;font-size:15px}
+.top .sp a{color:#fff}
+.tb{min-height:40px;border-radius:999px;border:0;padding:4px 14px;font-weight:800;font-size:15px;cursor:pointer;background:rgba(255,255,255,.15);color:#fff}
+.tb[aria-pressed=true]{background:var(--y);color:#13294b}
+.stars{color:var(--y);font-size:17px;white-space:nowrap}
+#ttsmsg{background:var(--y);color:#13294b;font-weight:800;padding:8px 14px;text-align:center;font-size:16px}
+.wrap{max-width:1000px;margin:0 auto;padding:20px max(3vw,12px) 40px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px}
+.dots button{width:38px;height:38px;border-radius:50%;border:3px solid var(--line);background:var(--paper);font-weight:800;font-size:14px;cursor:pointer;padding:0}
+.dots button[aria-current=true]{border-color:var(--g2);background:var(--g2);color:#fff}
+.dots button.ok{border-color:var(--y);background:var(--y);color:#13294b}
+.page{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,4vw,40px);box-shadow:0 12px 30px rgba(60,40,10,.08);text-align:center}
+.tag{display:inline-block;font-size:15px;font-weight:800;padding:4px 14px;border-radius:999px;color:#fff;margin-bottom:8px}
+.guide{display:flex;align-items:flex-end;justify-content:center;gap:14px;margin:4px auto 18px;max-width:760px;text-align:left}
+.guide img{width:100px;flex:none}
+.bubble{flex:1;background:var(--tint);border:3px solid var(--line);border-radius:22px;padding:12px 16px;font-weight:800;font-size:21px;margin-bottom:34px;position:relative}
+.bubble::after{content:"";position:absolute;left:-14px;bottom:20px;border:12px solid transparent;border-right-color:var(--line);border-left:0}
+@media(max-width:560px){.guide img{width:70px}.bubble{font-size:18px}}
+.say{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:52px;min-height:52px;padding:6px 14px;border-radius:999px;border:3px solid var(--g2);background:var(--paper);color:var(--g2);cursor:pointer;font-weight:800;font-size:18px;vertical-align:middle;flex:none}
+.say svg{width:28px;height:28px}
+.say.on{background:var(--g2);color:#fff}
+.say.big{background:var(--g2);color:#fff;min-height:60px;padding:8px 22px;font-size:20px}
+.reading{background:light-dark(#fff1b8,#4a4216)!important;border-radius:10px}
+.prompt{display:flex;align-items:center;justify-content:center;gap:12px;font:800 clamp(24px,3.6vw,32px)/1.2 "Baloo 2",sans-serif;margin:8px 0 16px}
+.view{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:6px 0 18px;min-height:20px}
+.ic{display:inline-block;width:72px;height:72px}.ic svg{width:100%;height:100%;display:block}
+.ic.xl{width:140px;height:140px}.ic.md{width:96px;height:96px}
+.word{font:800 clamp(34px,6vw,52px)/1 "Baloo 2",sans-serif;letter-spacing:.06em}
+.word .gap{display:inline-block;width:.8em;border-bottom:5px solid var(--r);margin-right:.05em}
+.plus{font:800 48px "Baloo 2";color:var(--r)}
+.opts{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.opt{min-width:120px;min-height:110px;padding:12px 16px;border-radius:22px;border:4px solid var(--line);background:var(--bg);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:800 22px "Baloo 2",sans-serif;transition:transform .15s}
+.opt:hover:not(:disabled){border-color:var(--g2);transform:translateY(-3px)}
+.opt.txt{font-size:clamp(40px,7vw,60px);min-width:120px}
+.opt.ok{border-color:#2f8a4c;background:light-dark(#e2f4e6,#173a24)}.opt.no{border-color:var(--r);background:light-dark(#fbe5e2,#3f1d19);opacity:.6}
+.fb{min-height:44px;font:800 26px "Baloo 2",sans-serif;margin-top:14px}.fb.ok{color:#2f8a4c}.fb.no{color:var(--r)}
+.prog{font-weight:800;color:var(--soft);font-size:16px;margin-bottom:4px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:60px;padding:10px 24px;border-radius:18px;border:0;font:800 22px "Baloo 2",sans-serif;cursor:pointer;background:var(--g);color:#fff;text-decoration:none}
+.btn.alt{background:var(--tint);color:var(--ink);box-shadow:inset 0 0 0 3px var(--line)}
+.btn.red{background:var(--r)}.btn.gold{background:var(--y);color:#13294b}
+.btn:disabled{opacity:.35;cursor:default}
+.cover .logo{width:min(250px,60%);display:block;margin:0 auto}
+.cover .lema{font:800 clamp(22px,3.4vw,28px) "Baloo 2",sans-serif;color:var(--r)}
+input[type=text]{font:inherit;font-size:22px;border:3px solid var(--line);border-radius:14px;padding:8px 14px;background:var(--paper);color:var(--ink);min-height:56px;width:min(100%,320px)}
+.storybox{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;justify-items:center}
+.storytxt{font:700 clamp(22px,3.2vw,28px)/1.5 Nunito,sans-serif;max-width:30ch;margin:0 auto;padding:6px 10px}
+.tiles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.tile{width:74px;height:84px;border-radius:16px;border:4px solid var(--line);background:var(--bg);font:800 42px "Baloo 2";cursor:pointer}
+.tile:disabled{opacity:.25}
+.slots{display:flex;gap:10px;justify-content:center;margin:10px 0}
+.slot{width:74px;height:84px;border-radius:16px;border:4px dashed var(--soft);display:grid;place-items:center;font:800 42px "Baloo 2";color:var(--g2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:10px}
+.cards .opt{min-height:150px;font-size:18px}
+.cards .opt.pick{border-color:var(--y);background:light-dark(#fff4cc,#3a3313)}
+.draw{position:relative;border:4px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;touch-action:none;aspect-ratio:4/3;max-width:760px;margin:0 auto}
+.draw canvas{position:absolute;inset:0;width:100%;height:100%}
+.draw img{position:absolute;inset:0;margin:auto;height:100%;pointer-events:none;mix-blend-mode:multiply}
+.pal{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.sw{width:52px;height:52px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 3px var(--line);cursor:pointer}
+.sw.on{box-shadow:0 0 0 4px var(--ink)}
+.order{font:800 clamp(26px,4vw,36px)/1.25 "Baloo 2",sans-serif;color:var(--r);min-height:2.6em;display:grid;place-items:center;margin:12px auto;max-width:24ch}
+.diploma{border:8px double var(--g2);border-radius:22px;padding:clamp(16px,4vw,36px);background:var(--paper)}
+.diploma .nm{font:800 clamp(30px,6vw,48px) "Baloo 2",sans-serif;color:var(--r);border-bottom:3px dotted var(--line);display:inline-block;min-width:60%;padding:0 10px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+@media print{.top,.dots,.nav,.noprint,.say{display:none!important}.page{border:0;box-shadow:none}body{background:#fff}}
+@media(prefers-reduced-motion:no-preference){.page{animation:in .3s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}.opt.ok{animation:pop .35s}@keyframes pop{50%{transform:scale(1.08)}}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <img src="../../img/logo-180.png" alt="Clube Roberto Ivens"><b>O Natal da Matilde</b>
+  <div class="sp">
+    <button type="button" class="tb" id="auto" aria-pressed="true">Ler sozinho</button>
+    <button type="button" class="tb" id="slow" aria-pressed="false">Devagar</button>
+    <button type="button" class="tb" id="stop">Parar</button>
+    <span class="stars" id="st"></span><a href="../../#recursos">Site</a>
+  </div>
+</div><div id="ttsmsg" hidden>Este browser não consegue ler em voz alta. Experimenta o Chrome ou o Edge, ou um tablet.</div></header>
+<div class="wrap">
+  <nav class="dots" id="dots" aria-label="Páginas"></nav>
+  <main class="page" id="page"></main>
+  <div class="nav"><button class="btn alt" type="button" id="prev">← Voltar</button><button class="btn" type="button" id="next">Seguinte →</button></div>
+</div>
+<script src="../dados.js"></script>
+<script src="../icones12.js"></script>
+<script src="dados12.js"></script>
+<script src="../tts.js"></script>
+<script>
+{
+const D=window.N12,IC=window.NATAL_ICONES,NM=D.nomes;
+const AREA={pt:['Português','#b8322a'],mat:['Matemática','#2456a6'],em:['Estudo do Meio','#2f7444'],art:['Educação Artística','#d0731f'],ef:['Educação Física','#14857a'],cid:['Cidadania','#a07a10'],h:['História','#5b4636']};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ic=(k,c='')=>`<span class="ic ${c}" role="img" aria-label="${esc(NM[k]||k)}">${IC[k]}</span>`;
+let S={};try{S=JSON.parse(localStorage.getItem('natal-12')||'{}')}catch(e){}
+S.done=S.done||{};if(S.auto===undefined)S.auto=true;
+const save=()=>{try{localStorage.setItem('natal-12',JSON.stringify(S))}catch(e){}};
+const say=(t,el)=>TTS.play([{text:t,el}]);
+const autoSay=(items)=>{if(S.auto)TTS.play(items)};
+const praise=['Muito bem!','Boa!','Fantástico!','Isso mesmo!','Excelente!'];
+const again=['Tenta outra vez!','Quase! Tenta outra vez.','Ainda não. Tenta outra vez!'];
+const pickOne=a=>a[Math.floor(Math.random()*a.length)];
+
+const P=[
+ {id:'capa',t:'Capa',a:'h',r:capa},{id:'historia',t:'História',a:'h',r:historia},
+ {id:'a1',t:'Ouve e escolhe',a:'pt',act:1,r:el=>steps(el,'a1','pt','Ouve e escolhe','Ouve a pergunta e carrega na imagem certa.',D.ouve,q=>({prompt:q[0],view:'',opts:q[2].map(k=>({k,html:ic(k,'md')+esc(NM[k])})),ok:q[1]}))},
+ {id:'a2',t:'Letra inicial',a:'pt',act:1,r:el=>steps(el,'a2','pt','Com que letra começa?','Olha para a imagem e ouve a palavra. Com que letra começa?',D.letras,q=>({prompt:`Com que letra começa ${q[1].toLowerCase()}?`,view:ic(q[0],'xl')+`<div class="word" style="width:100%"><span class="gap"></span>${q[1].slice(1)}</div>`,opts:q[3].map(k=>({k,html:k,cls:'txt'})),ok:q[2]}))},
+ {id:'a3',t:'Bate palmas',a:'pt',act:1,r:el=>steps(el,'a3','pt','Bate palmas!','Diz a palavra e bate uma palma em cada bocadinho. Quantas palmas bateste?',D.palmas,q=>({prompt:'Quantas palmas?',speak:`Quantas palmas tem a palavra ${NM[q[0]]}? ${q[1].split('-').join('... ')}.`,view:ic(q[0],'xl')+`<div class="word" style="width:100%">${q[1]}</div>`,opts:[1,2,3,4].map(n=>({k:n,html:`${n}`,cls:'txt'})),ok:q[2]}))},
+ {id:'a4',t:'Forma a palavra',a:'pt',act:1,r:formar},
+ {id:'a5',t:'Conta',a:'mat',act:1,r:el=>steps(el,'a5','mat','Vamos contar!','Conta as imagens com o dedo e carrega no número certo.',D.contar,q=>({prompt:`Quantos? Conta!`,speak:`Quantas imagens de ${NM[q[0]]} há?`,view:Array.from({length:q[1]},()=>ic(q[0])).join(''),opts:shuffle([q[1]-1,q[1],q[1]+1]).map(n=>({k:n,html:n,cls:'txt'})),ok:q[1]}))},
+ {id:'a6',t:'Somas',a:'mat',act:1,r:el=>steps(el,'a6','mat','Juntar e contar','Junta os dois grupos. Quantos há ao todo?',D.somas,q=>({prompt:`${q[1]} + ${q[2]} = ?`,speak:`${q[1]} mais ${q[2]}. Quantos são ao todo?`,view:`<span>${Array.from({length:q[1]},()=>ic(q[0])).join('')}</span><span class="plus">+</span><span>${Array.from({length:q[2]},()=>ic(q[0])).join('')}</span>`,opts:shuffle([q[1]+q[2]-1,q[1]+q[2],q[1]+q[2]+1]).map(n=>({k:n,html:n,cls:'txt'})),ok:q[1]+q[2]}))},
+ {id:'a7',t:'Padrões',a:'mat',act:1,r:el=>steps(el,'a7','mat','O que vem a seguir?','Olha bem para a fila. O que vem a seguir?',D.padroes,q=>({prompt:'O que vem a seguir?',view:q[0].map(k=>ic(k)).join('')+`<span class="ic" style="border:4px dashed var(--soft);border-radius:14px;display:grid;place-items:center;font:800 40px 'Baloo 2'">?</span>`,opts:q[2].map(k=>({k,html:ic(k,'md')})),ok:q[1]}))},
+ {id:'a8',t:'Grande e pequeno',a:'mat',act:1,r:el=>steps(el,'a8','mat','Grande e pequeno','Ouve com atenção e escolhe o tamanho certo.',D.tamanhos,q=>{const s=shuffle([60,100,140]);return {prompt:q[1],view:'',opts:s.map(z=>({k:z,html:`<span class="ic" style="width:${z}px;height:${z}px">${IC[q[0]]}</span>`})),ok:q[2]==='max'?140:60}})},
+ {id:'a9',t:'Antes e agora',a:'em',act:1,r:el=>steps(el,'a9','em','No tempo do Roberto','Quando o Roberto Ivens era menino, há muito, muito tempo, isto já existia?',D.antes,q=>({prompt:`${NM[q[0]][0].toUpperCase()+NM[q[0]].slice(1)}: já existia?`,speak:`${NM[q[0]]}. Já existia quando o Roberto Ivens era menino?`,view:ic(q[0],'xl'),opts:[{k:true,html:'<span style="font-size:44px">✓</span>Já existia'},{k:false,html:'<span style="font-size:44px">✗</span>Ainda não'}],ok:q[1]}))},
+ {id:'a10',t:'Natal em família',a:'cid',act:1,r:familia},
+ {id:'a11',t:'Pinta o Roberto',a:'art',act:1,r:pinta},
+ {id:'a12',t:'Mexe-te',a:'ef',act:1,r:mexe},
+ {id:'dip',t:'Diploma',a:'h',r:diploma}
+];
+const ACTS=P.filter(p=>p.act);let cur=0;
+function stars(){const n=ACTS.filter(p=>S.done[p.id]).length;$('#st').textContent=`★ ${n}/${ACTS.length}`;dots()}
+function dots(){$('#dots').innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}" aria-current="${i===cur}" class="${S.done[p.id]?'ok':''}" title="${esc(p.t)}" aria-label="${esc(p.t)}">${p.act?ACTS.indexOf(p)+1:(p.id==='capa'?'⌂':p.id==='dip'?'★':'H')}</button>`).join('');
+ document.querySelectorAll('#dots button').forEach(b=>b.onclick=()=>go(+b.dataset.i))}
+function done(id){if(!S.done[id]){S.done[id]=1;save();stars();confetti()}}
+function go(i){TTS.stop();cur=Math.max(0,Math.min(P.length-1,i));const el=$('#page');el.innerHTML='';el.className='page';P[cur].r(el);
+ $('#prev').disabled=cur===0;$('#next').disabled=cur===P.length-1;$('#next').textContent=cur===0?'Começar →':'Seguinte →';dots();
+ if(location.hash!=='#'+P[cur].id)history.replaceState(null,'','#'+P[cur].id);window.scrollTo({top:0})}
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+
+function head(a,n,t,g){return `<span class="tag" style="background:${AREA[a][1]}">${AREA[a][0]}</span><h2>${n}. ${t}</h2><div class="guide"><img src="../img/ivens-cartoon.png" alt="Roberto Ivens"><div class="bubble" id="gb">${g}</div></div>`}
+function wireGuide(el){const gb=el.querySelector('#gb');if(gb){const t=gb.textContent;gb.prepend(Object.assign(TTS.btn('',()=>[{text:t,el:gb}]),{style:'float:right;margin:-6px -8px 4px 10px'}))}}
+
+/* componente: um item de cada vez */
+function steps(el,id,a,title,guide,items,make){
+ const n=ACTS.findIndex(p=>p.id===id)+1;let i=0;
+ el.innerHTML=head(a,n,title,guide)+`<div id="stage"></div>`;wireGuide(el);
+ const stage=el.querySelector('#stage');
+ const show=(first)=>{
+  if(i>=items.length){stage.innerHTML=`<div class="fb ok">Muito bem! Ganhaste uma estrela!</div><div style="font-size:60px;color:var(--y)">★</div><button class="btn gold" type="button" id="nx">Próxima atividade →</button>`;
+   stage.querySelector('#nx').onclick=()=>go(cur+1);say('Muito bem! Ganhaste uma estrela!');done(id);return}
+  const it=make(items[i]);
+  stage.innerHTML=`<div class="prog">${i+1} de ${items.length}</div><div class="prompt"><span id="pq">${esc(it.prompt)}</span></div><div class="view">${it.view}</div><div class="opts">${it.opts.map((o,j)=>`<button type="button" class="opt ${o.cls||''}" data-j="${j}">${o.html}</button>`).join('')}</div><div class="fb" id="fb" aria-live="polite"></div>`;
+  const pq=stage.querySelector('#pq'),spk=it.speak||it.prompt;
+  pq.before(TTS.btn('',()=>[{text:spk,el:pq}]));
+  stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=it.opts[+b.dataset.j],fb=stage.querySelector('#fb');
+   if(o.k===it.ok){b.classList.add('ok');stage.querySelectorAll('.opt').forEach(x=>x.disabled=true);const m=pickOne(praise);fb.className='fb ok';fb.textContent=m;say(m);setTimeout(()=>{i++;show()},1300)}
+   else{b.classList.add('no');b.disabled=true;const m=pickOne(again);fb.className='fb no';fb.textContent=m;say(m)}});
+  if(first)autoSay([{text:guide,el:el.querySelector('#gb')},{text:spk,el:pq}]);else autoSay([{text:spk,el:pq}]);
+ };
+ show(true);
+}
+function capa(el){
+ el.classList.add('cover');
+ el.innerHTML=`<img class="logo" src="../../img/logo-520.png" alt="Logótipo do Clube Roberto Ivens"><h1>${D.titulo}</h1><p class="lema">${D.lema}</p><p style="color:var(--soft)">${D.subtitulo}</p>
+ <div id="cb" style="margin:10px 0 16px"></div>
+ <label style="font-weight:800;display:block;margin-bottom:16px">O meu nome:<br><input type="text" id="nome" maxlength="30" value="${esc(S.nome||'')}"></label>
+ <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center" class="noprint"><button class="btn red" type="button" id="go1">Ouvir a história</button><a class="btn alt" href="caderno-natal-1-2-anos.pdf" download="caderno-natal-roberto-ivens-1-2-anos.pdf">Caderno em PDF</a></div>`;
+ el.querySelector('#cb').append(TTS.btn('Ouvir',()=>[{text:`${D.titulo}. ${D.lema}. Escreve o teu nome e carrega em Ouvir a história.`}],'big'));
+ el.querySelector('#nome').oninput=e=>{S.nome=e.target.value;save()};el.querySelector('#go1').onclick=()=>go(1);
+}
+function historia(el){
+ let k=0;
+ const show=()=>{const h=D.historia[k];
+  el.innerHTML=`<span class="tag" style="background:${AREA.h[1]}">A história</span><h2>${D.titulo}</h2><div class="prog">Parte ${k+1} de ${D.historia.length}</div>
+  <div class="storybox"><div class="view">${h.img.map(x=>ic(x,'xl')).join('')}</div><p class="storytxt" id="tx">${esc(h.t)}</p><div id="sb"></div>
+  ${k===D.historia.length-1?`<p style="font-size:15px;color:var(--soft);max-width:60ch">${esc(D.nota)}</p>`:''}
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><button class="btn alt" type="button" id="pb" ${k===0?'disabled':''}>◀ Antes</button><button class="btn" type="button" id="nb">${k===D.historia.length-1?'Ir para as atividades ▶':'Depois ▶'}</button></div></div>`;
+  const tx=el.querySelector('#tx');el.querySelector('#sb').append(TTS.btn('Ouvir',()=>[{text:h.t,el:tx}],'big'));
+  el.querySelector('#pb').onclick=()=>{k--;show()};el.querySelector('#nb').onclick=()=>{if(k<D.historia.length-1){k++;show()}else go(cur+1)};
+  autoSay([{text:h.t,el:tx}]);
+ };show();
+}
+function formar(el){
+ let i=0;el.innerHTML=head('pt',4,'Forma a palavra','Ouve a palavra. Carrega nas letras pela ordem certa.')+`<div id="stage"></div>`;wireGuide(el);
+ const stage=el.querySelector('#stage');
+ const show=(first)=>{
+  if(i>=D.formar.length){stage.innerHTML=`<div class="fb ok">Muito bem! Ganhaste uma estrela!</div><div style="font-size:60px;color:var(--y)">★</div><button class="btn gold" type="button" id="nx">Próxima atividade →</button>`;stage.querySelector('#nx').onclick=()=>go(cur+1);say('Muito bem! Ganhaste uma estrela!');done('a4');return}
+  const [k,w]=D.formar[i];let pos=0;let letters=shuffle([...w].map((c,j)=>({c,j})));if(letters.map(l=>l.c).join('')===w)letters.reverse();
+  stage.innerHTML=`<div class="prog">${i+1} de ${D.formar.length}</div><div class="prompt"><span id="pq">Forma a palavra</span></div><div class="view">${ic(k,'xl')}</div>
+  <div class="slots">${[...w].map(()=>'<span class="slot"></span>').join('')}</div><div class="tiles">${letters.map((l,j)=>`<button type="button" class="tile" data-c="${l.c}">${l.c}</button>`).join('')}</div><div class="fb" id="fb"></div>`;
+  const pq=stage.querySelector('#pq');pq.before(TTS.btn('',()=>[{text:`Forma a palavra ${w.toLowerCase()}.`,el:pq}]));
+  stage.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const fb=stage.querySelector('#fb');
+   if(b.dataset.c===w[pos]){stage.querySelectorAll('.slot')[pos].textContent=b.dataset.c;b.disabled=true;pos++;fb.textContent='';
+    if(pos===w.length){fb.className='fb ok';fb.textContent=w;say(`${w.toLowerCase()}! Muito bem!`);setTimeout(()=>{i++;show()},1600)}}
+   else{fb.className='fb no';fb.textContent='Essa não. Tenta outra letra!';say('Essa não. Tenta outra letra.')}});
+  autoSay(first?[{text:'Ouve a palavra. Carrega nas letras pela ordem certa.'},{text:`Forma a palavra ${w.toLowerCase()}.`,el:pq}]:[{text:`Forma a palavra ${w.toLowerCase()}.`,el:pq}]);
+ };show(true);
+}
+function familia(el){
+ const g='Escolhe 3 coisas boas para fazer com a tua família no Natal.';const got=new Set();
+ el.innerHTML=head('cid',10,'Natal em família',g)+`<div class="cards">${shuffle(D.familia).map(f=>`<button type="button" class="opt" data-k="${f[0]}" data-bad="${f[2]?1:''}">${ic(f[0],'md')}<span>${esc(f[1])}</span></button>`).join('')}</div><div class="fb" id="fb"></div>`;wireGuide(el);
+ el.querySelectorAll('.cards .opt').forEach(b=>b.onclick=()=>{const fb=el.querySelector('#fb'),lbl=b.querySelector('span').textContent;
+  if(b.dataset.bad){b.classList.add('no');fb.className='fb no';fb.textContent='Hoje não! Escolhe uma coisa para fazer juntos.';say(`${lbl}? Hoje não! Escolhe uma coisa para fazer juntos.`);return}
+  if(got.has(b.dataset.k))return;got.add(b.dataset.k);b.classList.add('ok');fb.className='fb ok';
+  if(got.size>=3){fb.textContent='Que Natal tão feliz! Ganhaste uma estrela!';say(`${lbl}. Que Natal tão feliz! Ganhaste uma estrela!`);done('a10')}else{fb.textContent=`${got.size} de 3`;say(`${lbl}. Boa escolha!`)}});
+ autoSay([{text:g,el:el.querySelector('#gb')}]);
+}
+function pinta(el){
+ const g='Pinta-me com as tuas cores preferidas! Olha: perdi as botas. Desenha-me umas botas de explorador.';
+ el.innerHTML=head('art',11,'Pinta o Roberto',g)+`<div class="pal" id="pal"></div><div class="draw" id="dw"><canvas id="cv"></canvas><img src="../img/ivens-colorir.png" alt=""></div>
+ <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button class="btn alt" type="button" id="clr">Apagar</button><button class="btn" type="button" id="ok">Terminei!</button></div><div class="fb" id="fb"></div>`;wireGuide(el);
+ const cols=['#b8322a','#f2c230','#f2a430','#2f7444','#7fc48f','#2456a6','#8fc0ea','#7a3e9d','#7a4a24','#e8c39e','#1f2a23','#ffffff'];let col=cols[3],used=false,dr=false,last=null;
+ const pal=el.querySelector('#pal');pal.innerHTML=cols.map(c=>`<button type="button" class="sw${c===col?' on':''}" style="background:${c}" data-c="${c}" aria-label="cor"></button>`).join('');
+ pal.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{col=b.dataset.c;pal.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===b))});
+ const cv=el.querySelector('#cv'),ctx=cv.getContext('2d'),dw=el.querySelector('#dw');const r=dw.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);ctx.fillStyle='#fff';ctx.fillRect(0,0,r.width,r.height);
+ const pos=e=>{const b=cv.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]};const sz=()=>Math.max(14,r.width/40);
+ cv.onpointerdown=e=>{dr=true;last=pos(e);cv.setPointerCapture(e.pointerId);ctx.fillStyle=col;ctx.beginPath();ctx.arc(last[0],last[1],sz()/2,0,7);ctx.fill();used=true};
+ cv.onpointermove=e=>{if(!dr)return;const p=pos(e);ctx.strokeStyle=col;ctx.lineWidth=sz();ctx.lineCap='round';ctx.beginPath();ctx.moveTo(...last);ctx.lineTo(...p);ctx.stroke();last=p};
+ cv.onpointerup=cv.onpointercancel=()=>dr=false;
+ el.querySelector('#clr').onclick=()=>{ctx.fillStyle='#fff';ctx.fillRect(0,0,r.width,r.height)};
+ el.querySelector('#ok').onclick=()=>{const fb=el.querySelector('#fb');if(used){fb.className='fb ok';fb.textContent='Que bonito! Ganhaste uma estrela!';say('Que bonito! Ganhaste uma estrela!');done('a11')}else{fb.className='fb no';fb.textContent='Primeiro pinta!';say('Primeiro pinta o desenho!')}};
+ autoSay([{text:g,el:el.querySelector('#gb')}]);
+}
+function mexe(el){
+ const g='Levanta-te! Carrega no botão e faz o que eu disser. Faz 5 movimentos para ganhar a estrela.';let n=0,last=-1;
+ el.innerHTML=head('ef',12,'Mexe-te com o Roberto',g)+`<div class="order" id="or">Pronto?</div><button class="btn red" type="button" id="b" style="font-size:26px;min-height:72px">O Roberto diz…</button><div class="prog" id="c" style="margin-top:12px">0 de 5</div><div class="fb" id="fb"></div>`;wireGuide(el);
+ el.querySelector('#b').onclick=()=>{let j;do{j=Math.floor(Math.random()*D.mexe.length)}while(j===last);last=j;const t=D.mexe[j],o=el.querySelector('#or');o.textContent=t;TTS.play([{text:'O Roberto diz: '+t,el:o}]);n++;el.querySelector('#c').textContent=`${Math.min(n,5)} de 5`;
+  if(n===5){el.querySelector('#fb').className='fb ok';el.querySelector('#fb').textContent='Ganhaste uma estrela!';setTimeout(()=>done('a12'),2500)}};
+ autoSay([{text:g,el:el.querySelector('#gb')}]);
+}
+function diploma(el){
+ const n=ACTS.filter(p=>S.done[p.id]).length;
+ el.innerHTML=`<div class="diploma"><img src="../../img/logo-180.png" alt="" style="width:120px"><h1 style="font-size:clamp(28px,5vw,42px)">Diploma de Guardião das Memórias de Natal</h1><p>O Clube Roberto Ivens dá este diploma a</p><p class="nm" id="dn">${esc(S.nome||'')||'&nbsp;'}</p>
+ <p style="margin-top:12px">porque aprendeu que as melhores memórias se fazem em família.</p><p style="font:800 34px 'Baloo 2';color:var(--y);margin:6px 0">${'★'.repeat(n)}<span style="opacity:.25">${'★'.repeat(ACTS.length-n)}</span></p>
+ <img src="../img/ivens-cartoon.png" alt="" style="width:110px"></div>
+ <div class="noprint" style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center"><label style="font-weight:800">Nome: <input type="text" id="nm" maxlength="30" value="${esc(S.nome||'')}"></label><button class="btn red" type="button" id="pr">Imprimir</button></div>`;
+ el.querySelector('#nm').oninput=e=>{S.nome=e.target.value;save();el.querySelector('#dn').textContent=S.nome||' '};
+ el.querySelector('#pr').onclick=()=>{try{window.print()}catch(e){}};
+ autoSay([{text:`Parabéns${S.nome?', '+S.nome:''}! Ganhaste ${n} estrela${n===1?'':'s'}. És um guardião das memórias de Natal!`}]);
+}
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('canvas');c.className='confetti';document.body.append(c);c.width=innerWidth;c.height=innerHeight;const x=c.getContext('2d');
+ const ps=Array.from({length:90},()=>({x:Math.random()*c.width,y:-20-Math.random()*200,v:2+Math.random()*4,r:4+Math.random()*6,c:['#f2c230','#b8322a','#2f7444','#2456a6'][Math.floor(Math.random()*4)],s:Math.random()*6}));let t=0;
+ const f=()=>{x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.y+=p.v;p.x+=Math.sin((t+p.s*20)/15);x.fillStyle=p.c;x.fillRect(p.x,p.y,p.r,p.r*1.6)});if(++t<160)requestAnimationFrame(f);else c.remove()};f()}
+
+$('#stop').onclick=()=>TTS.stop();
+const setAuto=v=>{S.auto=v;save();$('#auto').setAttribute('aria-pressed',v)};setAuto(S.auto);$('#auto').onclick=()=>{setAuto(!S.auto);if(!S.auto)TTS.stop()};
+$('#slow').onclick=()=>{const on=$('#slow').getAttribute('aria-pressed')!=='true';$('#slow').setAttribute('aria-pressed',on);TTS.rate=on?0.7:0.9;S.slow=on;save()};
+if(S.slow){$('#slow').setAttribute('aria-pressed','true');TTS.rate=0.7}
+if(!TTS.available())$('#ttsmsg').hidden=false;
+const st=P.findIndex(p=>'#'+p.id===location.hash);stars();go(st<0?0:st);
+}
+</script>
+</body>
+</html>
